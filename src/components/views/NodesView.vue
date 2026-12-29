@@ -487,11 +487,15 @@ Click event handlers
 
 //
 //
-const clickBackup = (nodeNumber) => {
+const clickBackup = async (nodeNumber) => {
   utils.timeStampedLog(logPrefix + `: clickBackup ` + nodeNumber)
   if (store.state.nodes[nodeNumber].status){
     selected_nodeNumber.value=nodeNumber
-    showNodeBackupDialog.value=true
+    await checkNodeParameters(nodeNumber)
+    // check if parameters have been fully retrieved
+    if(NodeParametersLoaded(store, nodeNumber)){
+      showNodeBackupDialog.value=true
+    }
   } else {
     const result = $q.notify({
       message: `node is offline`,
