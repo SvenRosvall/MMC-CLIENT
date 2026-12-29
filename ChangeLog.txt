@@ -5,6 +5,7 @@ Verson 0.2.40
   Updated layout of NodeParameterDialog
   Changed ProgramNodeDialog to display and use processor names for node cpu & file cpu matching
   Added cpuDeviceType & updated relevent dialogs
+  Added Firmware processor info to MFD Dialog & updated text
 
 Version 0.23.3
   Merged PR #14 Add package lock file

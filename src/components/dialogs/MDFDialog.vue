@@ -24,6 +24,8 @@
               Module name: {{ store.state.nodes[nodeNumber].moduleName }}<br/>
               Module identifier: {{ store.state.nodes[nodeNumber].moduleIdentifier }}<br/>
               Module version: {{ store.state.nodes[nodeNumber].moduleVersion }}<br/>
+              Firmware Processor: {{ store.state.nodes[nodeNumber].firmwareProcessorName }}<br/>
+              Firmware Processor Type: {{ store.state.nodes[nodeNumber].firmwareProcessorType }}<br/>
               Physical Processor: {{ store.state.nodes[nodeNumber].cpuDeviceName }}<br/>
               Physical Processor Type: {{ store.state.nodes[nodeNumber].cpuDeviceType }}<br/>
               Current module descriptor:  {{ moduleDescriptorFilename }}<br/>
@@ -33,11 +35,12 @@
 
           <q-card-section  style="width: 600px;" class="no-margin q-py-none">
             <div class="text-subtitle2">
-              The file is matched using the module identifier, version number and processor type, the name portion is not used<br/>
-              If no match is found, then it will fall back to using just the module identifier and the version number<br/>
-              Modules that need files using the processor type are the exception, most won't use it<br/>
-              User files always take precedence if same filename exists in System, allowing permanent override of System files<br/>
-              User file timestamp is in red if a newer System file exists - to use the newer System file, delete the User file<br/>
+              The file is matched using the module identifier, version number and processor type, the name portion is not used.<br/>
+              If the physical processor type is not available, then the firmware processor type is used.<br/>
+              If no match is found, then it will fall back to using just the module identifier and the version number.<br/>
+              Modules that need files using the processor type are the exception, most won't use it.<br/>
+              User files always take precedence if same filename exists in System, allowing permanent override of System files.<br/>
+              User file timestamp is in red if a newer System file exists - to use the newer System file, delete the User file.<br/>
             </div>
             <q-card-actions class="text-primary">
               <q-btn color="positive" size="sm" label="Upload new file" @click="clickUpload()" />
