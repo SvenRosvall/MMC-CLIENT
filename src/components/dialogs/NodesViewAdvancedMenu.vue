@@ -1,66 +1,34 @@
 <template>
 
-    <q-dialog v-model='model' persistent>
-      <q-card style="min-width: 800px">
-
-        <q-banner inline-actions style="min-height: 0;" class="bg-primary text-white dense no-padding">
-          <div class="text-h6">
-            Advanced functions
-          </div>
-          <template v-slot:action>
-            <q-btn flat color="white" size="md" label="Close" v-close-popup/>
-          </template>
-        </q-banner>
-
-        <q-card class="q-py-none q-ma-none row">
-
-          <q-card-section style="width: 250px; min-height: 80px;">
-            <q-card-actions align="left">
-              <q-btn dense class="q-mx-xs q-my-none" color="light-blue-2" text-color="black" size="md" label="Delete Offline Nodes"
-              @click="clickDeleteAllOffline()" v-close-popup/>
-            </q-card-actions>
-          </q-card-section>
-
-          <q-card-section style="width: 500px; min-height: 80px;">
+    <q-btn class="q-mx-xs q-my-none" color="blue" size="sm" label="Advanced">
+      <q-menu>
+        <q-list style="min-width: 220px">
+        <q-item clickable v-close-popup @click="clickDeleteAllOffline()">
+          <q-item-section>Delete Offline Nodes</q-item-section>
+          <q-tooltip anchor="center left" self="center right" max-width="300px">
             This will remove all nodes in the list with a status of 'Offline'<br>
             Offline means any node that hasn't communicated since MMC started this time
-          </q-card-section>
+          </q-tooltip>
+        </q-item>
 
-        </q-card>
-
-        <q-card class="q-py-none q-ma-none row">
-
-          <q-card-section style="width: 250px; min-height: 80px;">
-            <q-card-actions align="left">
-              <q-btn dense class="q-mx-xs q-my-none" color="light-blue-2" text-color="black" size="md" label="Node 0 parameters"
-              @click="clickNodeZeroParameters()"  v-close-popup/>
-            </q-card-actions>
-          </q-card-section>
-
-          <q-card-section style="width: 500px; min-height: 80px;">
-            A node with an ID of 0 won't show in the main node view, but it's parameters can be viewed from here.
+        <q-item clickable v-close-popup @click="clickNodeZeroParameters()">
+          <q-item-section>Node 0 parameters</q-item-section>
+          <q-tooltip anchor="center left" self="center right" max-width="300px">
+            A node with an ID of 0 won't show in the main node view, but it's parameters can be viewed from here.<br>
             An uninitialised node will have an ID of 0, as will a SLiM consumer node, so if there is more than one node with ID 0, then the last one to respond will be displayed
-          </q-card-section>
+          </q-tooltip>
+        </q-item>
 
-        </q-card>
+        <q-item clickable v-close-popup @click="clickProgramNode()">
+          <q-item-section>Program Node in boot mode</q-item-section>
+          <q-tooltip anchor="center left" self="center right" max-width="300px">
+            A node in boot mode (both green &amp; yellow led on) won't respond to CBUS commands, but can be programmed from here
+          </q-tooltip>
+        </q-item>
 
-        <q-card class="q-py-none q-ma-none row">
-
-          <q-card-section style="min-width: 250px; min-height: 80px;">
-            <q-card-actions align="left">
-              <q-btn dense class="q-mx-xs q-my-none" color="light-blue-2" text-color="black" size="md" label="program Node in boot mode"
-              @click="clickProgramNode()"/>
-            </q-card-actions>
-          </q-card-section>
-
-          <q-card-section style="width: 500px; min-height: 80px;">
-            A node in boot mode (both green & yellow led on) won't respond to CBUS commands, but can be programmed from here
-          </q-card-section>
-
-        </q-card>
-
-      </q-card>
-    </q-dialog>
+        </q-list>
+      </q-menu>
+    </q-btn>
 
     <nodeParametersDialog v-model='showNodeParametersDialog'
       :nodeNumber = 0
@@ -83,7 +51,7 @@
 <script setup>
 
 
-import {inject, onBeforeMount, onMounted, computed, watch, ref} from "vue";
+import {inject, onBeforeMount, onMounted, ref} from "vue";
 import * as utils from "components/functions/utils.js"
 import nodeParametersDialog from "components/dialogs/NodeParametersDialog"
 import { date, useQuasar, scroll } from 'quasar'
@@ -95,24 +63,12 @@ import WaitingOnBusTrafficDialog from "components/dialogs/WaitingOnBusTrafficDia
 const $q = useQuasar()
 
 const store = inject('store')
-const name = "NodesViewAdvancedDialog"
+const name = "NodesViewAdvancedMenu"
 const showNodeParametersDialog = ref(false)
 const showProgramNodeDialog = ref(false)
 const showWaitingOnBusTrafficDialog = ref(false)
 const WaitingOnBusTrafficDialogReturn = ref('')
 const WaitingOnBusTrafficMessage = ref('')
-
-
-const props = defineProps({
-  modelValue: { type: Boolean, required: true }
-})
-
-const emit = defineEmits(['update:modelValue'])
-
-const model = computed({
-  get() { return props.modelValue },
-  set(newValue) { emit('update:modelValue', newValue) }
-})
 
 
 //

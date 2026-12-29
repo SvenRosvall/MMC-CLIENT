@@ -13,8 +13,7 @@
             <q-icon size="sm" name="search"/>
         </q-input>
         &nbsp;
-        <q-btn class="q-mx-xs q-my-none" color="blue" size="sm" label="Advanced"
-          @click="clickNodesViewAdvanced()"/>
+        <NodesViewAdvancedMenu/>
         <q-btn class="q-mx-xs q-my-none" color="blue" size="sm" label="Refresh" @click="clickRefresh()"/>
         <q-btn square unelevated color="primary" icon="settings">
           <q-menu auto-close>
@@ -135,8 +134,6 @@
         :nodeNumber = selected_nodeNumber
       />
 
-      <NodesViewAdvancedDialog v-model='showNodesViewAdvancedDialog'/>
-
       <NodesViewInfoDialog v-model='showNodesViewInfoDialog'/>
 
       <WaitingOnBusTrafficDialog v-model='showWaitingOnBusTrafficDialog'
@@ -168,7 +165,7 @@ import nameNodeDialog from "components/dialogs/NameNodeDialog"
 import nodeEventsDialog from "components/dialogs/nodeEventsDialog"
 import nodeParametersDialog from "components/dialogs/NodeParametersDialog"
 import nodeVariablesDialog from "components/dialogs/NodeVariablesDialog"
-import NodesViewAdvancedDialog from "components/dialogs/NodesViewAdvancedDialog"
+import NodesViewAdvancedMenu from "components/dialogs/NodesViewAdvancedMenu"
 import NodesViewInfoDialog from "components/dialogs/NodesViewInfoDialog"
 import vlcbServicesDialog from "components/dialogs/VLCBServicesDialog"
 import iFrameDialog from "components/dialogs/iFrameDialog";
@@ -202,7 +199,6 @@ const rows = ref([])
 const selectedNode = ref()
 const selected_node_valid = ref(false)
 const showAdvancedNodeDialog = ref(false)
-const showNodesViewAdvancedDialog = ref(false)
 const showNameNodeDialog = ref(false)
 const showNodeEventsDialog = ref(false)
 const showNodeParametersDialog = ref(false)
@@ -636,13 +632,6 @@ const clickNodeAdvanced = async (nodeNumber) => {
     showAdvancedNodeDialog.value=true
     utils.timeStampedLog(logPrefix + ': clickAdvanced: node' + store.state.selected_node)
   }
-}
-
-//
-//
-const clickNodesViewAdvanced = async () => {
-  utils.timeStampedLog(logPrefix + `: clickNodesViewAdvanced:`)
-  showNodesViewAdvancedDialog.value = true
 }
 
 //
