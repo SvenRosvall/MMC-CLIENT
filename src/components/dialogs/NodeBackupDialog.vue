@@ -204,9 +204,9 @@ const loadEventVariables = async () => {
     } else {
       store.methods.requestAllEventVariablesForNode(props.nodeNumber)
     }
-    // wait for variables to load - allow up to 5 minutes
+    // wait for variables to load - allow up to 10 minutes
     var startTime = Date.now()
-    while ((Date.now() - startTime) < 300000){
+    while ((Date.now() - startTime) < 600000){
       if (WaitingOnBusTrafficDialogReturn.value.length > 0)
       {
         result = true  // success if we exit early
