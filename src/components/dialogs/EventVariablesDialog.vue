@@ -11,7 +11,7 @@
               {{ titleText }}: {{ eventIndex }}
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             </span>
-            event: {{ store.getters.event_name(props.eventIdentifier) }}
+            Event: {{ store.getters.event_name(props.eventIdentifier) }}
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           </div>
           <template v-slot:action>
