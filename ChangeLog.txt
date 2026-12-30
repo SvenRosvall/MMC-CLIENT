@@ -8,6 +8,7 @@ Verson 0.2.40
   Added Firmware processor info to MFD Dialog & updated text
   Invoking backup from column checks if params have been read
   Changed backup timeout from 5 to 10 minutes
+  Adjusted dialog sizes in MFDDialog.vue
 
 Version 0.23.3
   Merged PR #14 Add package lock file

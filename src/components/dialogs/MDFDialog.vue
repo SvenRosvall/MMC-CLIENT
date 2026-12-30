@@ -13,7 +13,7 @@
         </q-banner>
       </q-card-section>
 
-      <q-card-section style="max-height: 85vh" class="scroll no-margin q-py-none">
+      <q-card-section style="max-height: 84vh" class="scroll no-margin q-py-none">
 
         <!-- 1st element -->
         <q-card flat style="min-width: 950px;" class="row no-margin q-pa-none">
@@ -33,7 +33,7 @@
             </div>
           </q-card-section>
 
-          <q-card-section  style="width: 600px;" class="no-margin q-py-none">
+          <q-card-section  style="width: 550px;" class="no-margin q-py-none">
             <div class="text-subtitle2">
               The file is matched using the module identifier, version number and processor type, the name portion is not used.<br/>
               If the physical processor type is not available, then the firmware processor type is used.<br/>
